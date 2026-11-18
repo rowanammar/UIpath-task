@@ -1,4 +1,0 @@
-https://www.iis.net/downloads/microsoft/url-rewrite    ## iis rewrite download 
-http://dotnet.microsoft.com/en-us/download/dotnet/10.0   ### ASP.NET Core Module latest version download file (hosting bundle)
-dotnet-hosting-10.0.15-win.exe OPT_NO_RUNTIME=1          #install Without runtime 
-.net 4.7.2 is already installed in win serv 2019 
