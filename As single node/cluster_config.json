@@ -1,0 +1,48 @@
+{
+  "fqdn": "autosuite.lab.local",
+  "cluster_fqdn": "autosuite.lab.local",
+  "fixed_rke_address": "autosuite.lab.local",
+  "admin_username": "admin",
+  "admin_password": "Ma2555695!",
+  "profile": "default",
+  "rke_token": "679bc592-bee5-4e36-ba7e-dcf306eb449d",
+  "zone_resilience": false,
+  "registries": {
+    "docker": { "url": "registry.uipath.com" },
+    "helm": { "url": "registry.uipath.com" }
+  },
+  "infra": {
+    "docker_registry": {
+      "username": "registryadmin",
+      "password": "Ma2555695!"
+    }
+  },
+  "sql_connection_string_template": "Server=tcp:sql.lab.local,1433;Initial Catalog=DB_NAME_PLACEHOLDER;Persist Security Info=False;User Id=uipath_admin;Password=Ma2555695;MultipleActiveResultSets=False;Encrypt=True;TrustServerCertificate=True;Connection Timeout=30;Max Pool Size=100;",
+  "sql_connection_string_template_jdbc": "jdbc:sqlserver://sql.lab.local:1433;database=DB_NAME_PLACEHOLDER;user=uipath_admin;password=Ma2555695;encrypt=true;trustServerCertificate=true;Connection Timeout=30;",
+  "sql_connection_string_template_odbc": "SERVER=sql.lab.local,1433;DATABASE=DB_NAME_PLACEHOLDER;DRIVER={ODBC Driver 17 for SQL Server};UID=uipath_admin;PWD=Ma2555695;MultipleActiveResultSets=False;Encrypt=YES;TrustServerCertificate=YES;Connection Timeout=30;",
+  "sql_connection_string_template_sqlalchemy_pyodbc": "mssql+pyodbc://uipath_admin:Ma2555695@sql.lab.local:1433/DB_NAME_PLACEHOLDER?driver=ODBC+Driver+17+for+SQL+Server",
+  "sql": {
+    "create_db": true,
+    "server_url": "sql.lab.local",
+    "port": "1433",
+    "username": "uipath_admin",
+    "password": "Ma2555695!"
+  },
+  "platform": { "enabled": true },
+  "orchestrator": { "enabled": true },
+  "action_center": { "enabled": false },
+  "dataservice": { "enabled": false },
+  "automation_hub": { "enabled": false },
+  "automation_ops": { "enabled": false },
+  "test_manager": { "enabled": false },
+  "insights": { "enabled": false },
+  "apps": { "enabled": false },
+  "aicenter": { "enabled": false },
+  "documentunderstanding": { "enabled": false },
+  "task_mining": { "enabled": false },
+  "processmining": { "enabled": false },
+  "asrobots": { "enabled": false },
+  "external_object_storage": { "enabled": false },
+  "telemetry_optout": false
+}
+EOF
