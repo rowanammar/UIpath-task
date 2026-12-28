@@ -1,0 +1,57 @@
+name: Organize multi-node screenshots
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  organize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Organize screenshots and fix references
+        run: |
+          set -euo pipefail
+          git config user.name "mazenhassan20"
+          git config user.email "mazenelsayad99@gmail.com"
+          git checkout -b organize-multi-node-screenshots
+          python3 - <<'PY'
+          import os, re, urllib.parse, hashlib, pathlib
+          root = pathlib.Path('.')
+          md = root / 'multi-node/Multi-Node HA.md'
+          text = md.read_text(encoding='utf-8')
+          refs = re.findall(r'!\[\[([^\]|]+)(?:\|(\d+))?\]\]', text)
+          assert len(refs) == 13, refs
+          def h(p): return hashlib.sha256(p.read_bytes()).hexdigest()
+          before = {name: (h(root/name), (root/name).stat().st_size) for name, w in refs}
+          dest = root / 'multi-node/screenshots'
+          dest.mkdir(exist_ok=True)
+          for name, w in refs:
+              os.rename(root/name, dest/name)
+          gk = dest / '.gitkeep'
+          if gk.exists(): gk.unlink()
+          removed = 0
+          for p in list(root.glob('*.png')) + list(root.glob('*.jpeg')):
+              dup = root / 'single-node/screenshots' / p.name
+              assert dup.is_file() and h(p) == h(dup), p.name
+              p.unlink(); removed += 1
+          assert removed == 12, removed
+          def repl(m):
+              name, w = m.group(1), m.group(2)
+              src = 'screenshots/' + urllib.parse.quote(name)
+              alt = pathlib.Path(name).stem
+              width = f' width="{w}"' if w else ''
+              return f'<img src="{src}" alt="{alt}"{width}>'
+          md.write_text(re.sub(r'!\[\[([^\]|]+)(?:\|(\d+))?\]\]', repl, text), encoding='utf-8')
+          for name, (hh, sz) in before.items():
+              p = dest / name
+              assert h(p) == hh and p.stat().st_size == sz, name
+          leftovers = [p.name for p in root.iterdir() if p.suffix.lower() in ('.png', '.jpeg', '.jpg')]
+          assert not leftovers, leftovers
+          print('OK: 13 moved with hashes preserved, 12 duplicates removed, root clean')
+          PY
+          rm -f .github/workflows/organize-multi-node-screenshots.yml
+          git add -A
+          git status --short
+          git commit -m "Move multi-node screenshots into multi-node/screenshots and fix image references"
+          git push origin organize-multi-node-screenshots
