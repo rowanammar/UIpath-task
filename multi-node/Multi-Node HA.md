@@ -33,7 +33,7 @@
 
 - **Proof:** The PowerShell capture resolves `as-ha.lab.local` to `192.168.6.214` and shows a successful TCP 1433 check against `127.0.0.1` on the captured machine.
 
-![[WhatsApp Image 2026-12-14 at 3.17.44 PM.jpeg|700]]
+<img src="screenshots/WhatsApp%20Image%202026-12-14%20at%203.17.44%20PM.jpeg" alt="WhatsApp Image 2026-12-14 at 3.17.44 PM" width="700">
 
 ### Step 1.2: Load Balancer Setup (`as-lb01` — `192.168.6.214`)
 
@@ -526,7 +526,7 @@ EOF
 
 - **Screenshot proof:** ArgoCD shows 22 applications as both `Healthy` and `Synced` during this deployment.
 
-![[WhatsApp Image 2026-12-14 at 3.18.38 PM.jpeg|800]]
+<img src="screenshots/WhatsApp%20Image%202026-12-14%20at%203.18.38%20PM.jpeg" alt="WhatsApp Image 2026-12-14 at 3.18.38 PM" width="800">
 
 ---
 
@@ -553,7 +553,7 @@ done
 
 - **Screenshot proof:** The terminal capture shows the health checks passing and endpoint responses (`200`, `302`, and `404` for `apps.as-ha.lab.local`). The `apps` response is not included in the successful endpoint list above; the screenshot records it as `404`.
 
-![[WhatsApp Image 2026-12-14 at 3.18.56 PM.jpeg|700]]
+<img src="screenshots/WhatsApp%20Image%202026-12-14%20at%203.18.56%20PM.jpeg" alt="WhatsApp Image 2026-12-14 at 3.18.56 PM" width="700">
 
 ### Step 10.2: Retrieve Portal Credentials & Verify Web UI Logins
 
@@ -587,9 +587,9 @@ for k, v in json.load(sys.stdin)["data"].items():
 
 - **Screenshot proof:** The Host portal screen confirms Automation Suite version `2.2510.2`. The Grafana dashboard capture shows Kubernetes API server availability metrics for the displayed window: 99.924% overall, 99.949% read, and 99.864% write.
 
-![[WhatsApp Image 2026-12-14 at 3.18.45 PM.jpeg|700]]
+<img src="screenshots/WhatsApp%20Image%202026-12-14%20at%203.18.45%20PM.jpeg" alt="WhatsApp Image 2026-12-14 at 3.18.45 PM" width="700">
 
-![[WhatsApp Image 2026-12-14 at 3.18.22 PM.jpeg|700]]
+<img src="screenshots/WhatsApp%20Image%202026-12-14%20at%203.18.22%20PM.jpeg" alt="WhatsApp Image 2026-12-14 at 3.18.22 PM" width="700">
 
 ---
 
@@ -852,11 +852,11 @@ kubectl -n uipath rollout status deployment identity-service-api
 
 - **Screenshot proof:** The earlier capture shows the directory integration enabled while its sign-in toggle is off; the later capture shows the Active Directory sign-in toggle on. The login page then exposes `BARQ LAB AD` as a provider.
 
-![[WhatsApp Image 2026-12-21 at 3.54.32 PM (4).jpeg|800]]
+<img src="screenshots/WhatsApp%20Image%202026-12-21%20at%203.54.32%20PM%20%284%29.jpeg" alt="WhatsApp Image 2026-12-21 at 3.54.32 PM (4)" width="800">
 
-![[WhatsApp Image 2026-12-21 at 3.56.33 PM.jpeg|800]]
+<img src="screenshots/WhatsApp%20Image%202026-12-21%20at%203.56.33%20PM.jpeg" alt="WhatsApp Image 2026-12-21 at 3.56.33 PM" width="800">
 
-![[WhatsApp Image 2026-12-21 at 3.54.32 PM (3).jpeg|800]]
+<img src="screenshots/WhatsApp%20Image%202026-12-21%20at%203.54.32%20PM%20%283%29.jpeg" alt="WhatsApp Image 2026-12-21 at 3.54.32 PM (3)" width="800">
 
 ### Step 13.2: Onboard Directory User in `Default` Organization & Verify 1-Click Browser SSO
 
@@ -869,11 +869,11 @@ kubectl -n uipath rollout status deployment identity-service-api
 
 - **Screenshot proof:** The captures show `mazen` listed in the built-in Administrators group, the organization-selection page in the sign-in flow, and the resulting Default organization home page signed in as `mazen`.
 
-![[WhatsApp Image 2026-12-21 at 3.54.32 PM.jpeg|800]]
+<img src="screenshots/WhatsApp%20Image%202026-12-21%20at%203.54.32%20PM.jpeg" alt="WhatsApp Image 2026-12-21 at 3.54.32 PM" width="800">
 
-![[WhatsApp Image 2026-12-21 at 3.54.32 PM (2).jpeg|800]]
+<img src="screenshots/WhatsApp%20Image%202026-12-21%20at%203.54.32%20PM%20%282%29.jpeg" alt="WhatsApp Image 2026-12-21 at 3.54.32 PM (2)" width="800">
 
-![[WhatsApp Image 2026-12-21 at 3.54.32 PM (1).jpeg|800]]
+<img src="screenshots/WhatsApp%20Image%202026-12-21%20at%203.54.32%20PM%20%281%29.jpeg" alt="WhatsApp Image 2026-12-21 at 3.54.32 PM (1)" width="800">
 
 ---
 
@@ -1358,6 +1358,6 @@ tmux new -d -s finish2610 '/root/finish-2610-upgrade.sh'
 - **Cluster health:** The post-upgrade `uipathctl` check completed successfully. The captured output reports `Checks complete!` and successful checks for the cluster services, including ArgoCD, Cert-Manager, Ceph, ETCD, Istio, Orchestrator, Platform, pods, and the remaining listed components.
 - **Installed version:** The Host Administration portal reports **Version 2.2610.0**, confirming the upgraded version is running in the UI.
 
-![[Upgrade-2.2610.0-cluster-checks.png|800]]
+<img src="screenshots/Upgrade-2.2610.0-cluster-checks.png" alt="Upgrade-2.2610.0-cluster-checks" width="800">
 
-![[Upgrade-2.2610.0-host-version.png|800]]
+<img src="screenshots/Upgrade-2.2610.0-host-version.png" alt="Upgrade-2.2610.0-host-version" width="800">
